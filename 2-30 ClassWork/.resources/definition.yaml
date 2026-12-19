@@ -1,0 +1,11 @@
+$kind: collection
+variables:
+  - key: bearer_token_1cr6
+    secret: true
+    disabled: false
+  - key: bearer_token_01xm
+    secret: true
+    disabled: false
+  - key: bearer_token_0462
+    secret: true
+    disabled: false
