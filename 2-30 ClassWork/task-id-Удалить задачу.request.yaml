@@ -1,0 +1,10 @@
+$kind: http-request
+name: task/id-Удалить задачу
+url: https://m59418782.megaplan.ru/api/v3/task/1000012
+method: DELETE
+headers:
+  Authorization: "{{bearer_token_1cr6}}"
+body:
+  type: json
+  content: "{}"
+order: 6842

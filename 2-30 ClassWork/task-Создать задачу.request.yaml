@@ -1,0 +1,45 @@
+$kind: http-request
+url: https://m59418782.megaplan.ru/api/v3/task
+method: POST
+headers:
+  Authorization: "{{bearer_token_1cr6}}"
+body:
+  type: json
+  content: "{\r
+
+    \    \"contentType\": \"Task\",\r
+
+    \    \"name\": \"Сделать шкаф\",\r
+
+    \    \"deadline\": null,\r
+
+    \    \"parent\": null,\r
+
+    \    \"isUrgent\": false,\r
+
+    \    \"isTemplate\": false,\r
+
+    \    \"owner\": {\r
+
+    \        \"id\": \"1000004\",\r
+
+    \        \"contentType\": \"Employee\"\r
+
+    \    },\r
+
+    \    \"responsible\": {\r
+
+    \        \"id\": \"1000005\",\r
+
+    \        \"contentType\": \"Employee\"\r
+
+    \    },\r
+
+    \    \"contractor\": null,\r
+
+    \    \"attaches\": [],\r
+
+    \    \"Category130CustomFieldPrioritet\": \"П3 Низкий\"\r
+
+    }"
+order: 4000

@@ -1,0 +1,21 @@
+$kind: http-request
+name: task/id-Добавить описание задачи
+url: https://m59418782.megaplan.ru/api/v3/task/1000012
+method: POST
+headers:
+  Authorization: "{{bearer_token_1cr6}}"
+body:
+  type: json
+  content: "{\r
+
+    \    \"id\": \"1000012\",\r
+
+    \    \"contentType\": \"Task\",\r
+
+    \    \"attaches\": [],\r
+
+    \    \"statement\": \"<p>Купить детали, привезти на объект, собрать
+    шкаф</p>\"\r
+
+    }"
+order: 5000

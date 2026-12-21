@@ -1,0 +1,25 @@
+$kind: http-request
+name: api/v3/unit1
+url: https://m59418782.megaplan.ru/api/v3/unit
+method: GET
+headers:
+  Authorization: "{{bearer_token_1cr6}}"
+body:
+  type: formdata
+  content:
+    - type: text
+      key: username
+      value: yura.torbunov+12142026_1@gmail.com
+      description: ""
+      disabled: false
+    - type: text
+      key: password
+      value: Qwerty12345!
+      description: ""
+      disabled: false
+    - type: text
+      key: grant_type
+      value: password
+      description: ""
+      disabled: false
+order: 3000

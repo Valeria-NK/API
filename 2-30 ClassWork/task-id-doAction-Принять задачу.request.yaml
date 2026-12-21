@@ -1,0 +1,16 @@
+$kind: http-request
+name: task/id/doAction-Принять задачу
+url: https://m59418782.megaplan.ru/api/v3/task/1000012/doAction
+method: POST
+headers:
+  Authorization: "{{bearer_token_0462}}"
+body:
+  type: json
+  content: "{\r
+
+    \    \"action\": \"act_accept_task\",\r
+
+    \    \"checkTodos\": false\r
+
+    }"
+order: 12000

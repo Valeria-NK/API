@@ -1,0 +1,52 @@
+$kind: http-request
+name: task/id/doAction-Комментарий
+url: https://m59418782.megaplan.ru/api/v3/task/1000012/comments
+method: POST
+headers:
+  Authorization: "{{bearer_token_0462}}"
+body:
+  type: json
+  content: "{\r
+
+    \    \"contentType\": \"CommentCreateActionRequest\",\r
+
+    \    \"comment\": {\r
+
+    \        \"contentType\": \"Comment\",\r
+
+    \        \"content\": \"<p>Работа выполнена</p>\",\r
+
+    \        \"attaches\": [],\r
+
+    \        \"workTime\": null,\r
+
+    \        \"workDate\": {\r
+
+    \            \"contentType\": \"DateTime\",\r
+
+    \            \"value\": \"2026-12-19T12:10:16.376Z\"\r
+
+    \        },\r
+
+    \        \"completed\": 0,\r
+
+    \        \"owner\": {\r
+
+    \            \"id\": \"1000005\",\r
+
+    \            \"contentType\": \"Employee\"\r
+
+    \        },\r
+
+    \        \"timeCreated\": {\r
+
+    \            \"contentType\": \"DateTime\",\r
+
+    \            \"value\": \"2026-12-19T12:30:27.026Z\"\r
+
+    \        }\r
+
+    \    }\r
+
+    }"
+order: 10000
