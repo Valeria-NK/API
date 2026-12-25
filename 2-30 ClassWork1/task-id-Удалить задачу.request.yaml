@@ -1,0 +1,23 @@
+$kind: http-request
+name: task/id-Удалить задачу
+url: https://m59418782.megaplan.ru/api/v3/task/{{Task_id}}
+method: DELETE
+headers:
+  Authorization: Bearer {{access_token}}
+body:
+  type: json
+  content: "{}"
+scripts:
+  - type: afterResponse
+    code: |-
+      //tests
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("delete task", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.data).to.eql("Task successfully removed");
+      });
+    language: text/javascript
+order: 13000

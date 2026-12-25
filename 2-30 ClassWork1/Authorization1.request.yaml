@@ -1,0 +1,36 @@
+$kind: http-request
+url: https://m59418782.megaplan.ru/api/v3/auth/access_token
+method: POST
+headers:
+  Authorization: Bearer {{access_token}}
+body:
+  type: formdata
+  content:
+    - type: text
+      key: username
+      value: yura.torbunov+12142026_1@gmail.com
+      description: ""
+      disabled: false
+    - type: text
+      key: password
+      value: Qwerty12345!
+      description: ""
+      disabled: false
+    - type: text
+      key: grant_type
+      value: password
+      description: ""
+      disabled: false
+scripts:
+  - type: afterResponse
+    code: |2-
+        //variables
+       var jsonData = pm.response.json();
+      pm.collectionVariables.set("access_token",jsonData.access_token);
+
+      //tests
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+    language: text/javascript
+order: 1000

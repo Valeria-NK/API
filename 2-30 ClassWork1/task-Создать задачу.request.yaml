@@ -1,0 +1,72 @@
+$kind: http-request
+url: https://m59418782.megaplan.ru/api/v3/task
+method: POST
+headers:
+  Authorization: Bearer {{access_token}}
+body:
+  type: json
+  content: "{\r
+
+    \    \"contentType\": \"Task\",\r
+
+    \    \"name\": \"Сделать шкаф\",\r
+
+    \    \"deadline\": null,\r
+
+    \    \"parent\": null,\r
+
+    \    \"isUrgent\": false,\r
+
+    \    \"isTemplate\": false,\r
+
+    \    \"owner\": {\r
+
+    \        \"id\": \"1000004\",\r
+
+    \        \"contentType\": \"Employee\"\r
+
+    \    },\r
+
+    \    \"responsible\": {\r
+
+    \        \"id\": \"1000005\",\r
+
+    \        \"contentType\": \"Employee\"\r
+
+    \    },\r
+
+    \    \"contractor\": null,\r
+
+    \    \"attaches\": [],\r
+
+    \    \"Category130CustomFieldPrioritet\": \"П3 Низкий\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |2-
+        //variables
+       var jsonData = pm.response.json();
+      pm.collectionVariables.set("Task_id",jsonData.data.id);
+
+      //tests
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("chek name", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.data.name).to.eql("Сделать шкаф");
+      });
+
+      pm.test("responsible", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.data.responsible.name).to.eql("Просто Юзер");
+      });
+
+      pm.test("status", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.data.status).to.eql("assigned");
+      });
+    language: text/javascript
+order: 4000

@@ -1,0 +1,86 @@
+$kind: http-request
+name: api/v3/unit1
+url: https://m59418782.megaplan.ru/api/v3/unit
+method: GET
+headers:
+  Authorization: Bearer {{access_token}}
+body:
+  type: formdata
+  content:
+    - type: text
+      key: username
+      value: yura.torbunov+12142026_1@gmail.com
+      description: ""
+      disabled: false
+    - type: text
+      key: password
+      value: Qwerty12345!
+      description: ""
+      disabled: false
+    - type: text
+      key: grant_type
+      value: password
+      description: ""
+      disabled: false
+scripts:
+  - type: afterResponse
+    code: |-
+      //tests
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Body is correct", function () {
+          pm.response.to.have.body({
+          "meta": {
+              "status": 200,
+              "errors": [],
+              "pagination": {
+                  "count": 7,
+                  "limit": 100,
+                  "currentPage": 0,
+                  "hasMoreNext": false,
+                  "hasMorePrev": false
+              }
+          },
+          "data": [
+              {
+                  "contentType": "Unit",
+                  "id": "1",
+                  "name": "шт"
+              },
+              {
+                  "contentType": "Unit",
+                  "id": "2",
+                  "name": "кг"
+              },
+              {
+                  "contentType": "Unit",
+                  "id": "3",
+                  "name": "т"
+              },
+              {
+                  "contentType": "Unit",
+                  "id": "4",
+                  "name": "м"
+              },
+              {
+                  "contentType": "Unit",
+                  "id": "5",
+                  "name": "кв.м"
+              },
+              {
+                  "contentType": "Unit",
+                  "id": "6",
+                  "name": "л"
+              },
+              {
+                  "contentType": "Unit",
+                  "id": "7",
+                  "name": "мл"
+              }
+          ]
+      });
+      });
+    language: text/javascript
+order: 11039

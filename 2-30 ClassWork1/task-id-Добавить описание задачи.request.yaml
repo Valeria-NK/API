@@ -1,0 +1,33 @@
+$kind: http-request
+name: task/id-Добавить описание задачи
+url: https://m59418782.megaplan.ru/api/v3/task/{{Task_id}}
+method: POST
+headers:
+  Authorization: Bearer {{access_token}}
+body:
+  type: json
+  content: "{\r
+
+    \    \"id\": \"{{Task_id}}\",\r
+
+    \    \"contentType\": \"Task\",\r
+
+    \    \"attaches\": [],\r
+
+    \    \"statement\": \"<p>Купить детали, привезти на объект, собрать шкаф</p>\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      //tests
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("statement task", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.data.textStatement).to.eql("Купить детали, привезти на объект, собрать шкаф");
+      });
+    language: text/javascript
+order: 5000
